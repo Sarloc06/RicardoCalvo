@@ -3,26 +3,28 @@
 
 #define MyAppName "Viniloteca"
 #define MyAppVersion "1.0"
+#define MyAppName "VINILOTECA"
+#define MyAppVersion "1.0"
 #define MyAppPublisher "VINILOTECA S.L."
 #define MyAppExeName "viniloteca.exe"
 
 [Setup]
-; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
-; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
 AppId={{8B9C8E4F-3D2A-4B5C-9E1F-7A6B5C4D3E2F}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+
+; --- CAMBIOS CLAVE AQUÍ ---
+; 1. Privilegios: "none" evita que pida contraseña de administrador
+PrivilegesRequired=none
+; 2. Directorio: {autopf} se cambia por {autopf64} o similar, 
+; pero al usar PrivilegesRequired=none, Inno Setup usará la carpeta local del usuario por defecto
 DefaultDirName={autopf}\{#MyAppName}
+; --------------------------
+
 DisableProgramGroupPage=yes
-; License File
 LicenseFile=LICENSE.txt
-; Icon
 SetupIconFile=windows\runner\resources\app_icon.ico
-; Welcome Images
-; Note: Inno Setup requires BMP images. Modify the paths below to point to valid .bmp files if available.
-; WizardImageFile=assets\imagen.bmp
-; WizardSmallImageFile=assets\logo.bmp
 OutputDir=Windows
 OutputBaseFilename=setup_miapp_v1.0
 Compression=lzma
@@ -38,7 +40,6 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "build\windows\x64\runner\Release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
