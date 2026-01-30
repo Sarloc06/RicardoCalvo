@@ -1,0 +1,3 @@
+INSERT INTO `tienda` (`id_tienda`, `nombre`, `localizacion`, `descripcion`, `ruta_foto`) VALUES
+(1, 'Latimore records', 'C. Amor de Dios, 4, Casco Antiguo, 41002 Sevilla', 'Una tienda clásica en el corazón de la ciudad con una gran colección de vinilos vintage', 'http://localhost:3000/uploads/tiendas/Latimore.jpg'),
+(2, 'TotemTanz', 'C. Amor de Dios, 66, Casco Antiguo, 41002 Sevilla', 'Especialistas en sonidos oscuros y metal. También vendemos instrumentos.', 'http://localhost:3000/uploads/tiendas/Totem.png');
